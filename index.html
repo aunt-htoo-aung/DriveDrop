@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>DriveDrop — Direct Google Drive Uploader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <div class="brand-logo" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">DriveDrop</h1>
+              <p class="brand-subtitle">
+                Direct Google Drive File &amp; Folder Uploader
+              </p>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <div id="statusPill" class="status-pill status-idle">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="statusText">Not configured</span>
+            </div>
+
+            <button
+              id="reconnectBtn"
+              class="btn btn-secondary btn-sm hidden topbar-btn"
+              type="button"
+              title="Reconnect to Google Apps Script"
+              aria-label="Reconnect"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path
+                  d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                ></path>
+              </svg>
+              <span class="btn-label">Reconnect</span>
+            </button>
+
+            <button
+              id="openWizardBtn"
+              class="btn btn-primary btn-sm topbar-btn"
+              type="button"
+              title="Generate Google Apps Script &amp; Setup Guide"
+              aria-label="Script Generator"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon
+                  points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+                ></polygon>
+              </svg>
+              <span class="btn-label">Script Generator</span>
+            </button>
+
+            <button
+              id="openSettingsBtn"
+              class="btn btn-ghost topbar-btn"
+              type="button"
+              title="Configure Apps Script Bridge URL"
+              aria-label="Settings"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                ></path>
+              </svg>
+              <span class="btn-label">Settings</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <!-- Setup Required Banner -->
+        <section id="setupBanner" class="setup-banner hidden" role="status">
+          <div class="setup-banner-content">
+            <div class="setup-banner-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <div>
+              <h2>Setup Required (Zero Google login needed for uploaders)</h2>
+              <p id="setupBannerText">
+                Paste your Google Drive shared folder link to generate your
+                custom script and step-by-step setup guide.
+              </p>
+            </div>
+          </div>
+          <div class="banner-actions">
+            <button
+              id="bannerOpenWizardBtn"
+              class="btn btn-primary btn-sm"
+              type="button"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon
+                  points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+                ></polygon>
+              </svg>
+              <span>Generate Script &amp; Guide</span>
+            </button>
+            <button
+              id="bannerOpenSettingsBtn"
+              class="btn btn-secondary btn-sm"
+              type="button"
+            >
+              Paste Web App URL
+            </button>
+          </div>
+        </section>
+
+        <!-- Target Folder Header Card -->
+        <section class="target-bar" aria-label="Target Google Drive Folder">
+          <div class="target-info">
+            <span class="target-label">UPLOAD DESTINATION</span>
+            <nav id="breadcrumbs" class="breadcrumbs" aria-label="Folder path">
+              <span class="breadcrumb-current">Not connected</span>
+            </nav>
+            <div id="targetFolderIdDisplay" class="folder-id-pill hidden"></div>
+          </div>
+
+          <div class="target-actions">
+            <button
+              id="newFolderBtn"
+              class="btn btn-secondary btn-sm"
+              type="button"
+              disabled
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
+                ></path>
+                <line x1="12" y1="11" x2="12" y2="17"></line>
+                <line x1="9" y1="14" x2="15" y2="14"></line>
+              </svg>
+              <span>New Folder</span>
+            </button>
+
+            <a
+              id="openInDriveLink"
+              class="btn btn-secondary btn-sm hidden"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                ></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Open in Drive</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Two-Column Workspace -->
+        <div class="workspace-grid">
+          <!-- Left Column: Dropzone & Upload Queue -->
+          <section
+            class="card upload-panel"
+            aria-label="Upload files and folders"
+          >
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Upload Files &amp; Folders</h2>
+                <p class="card-subtitle">
+                  Uploads directly to the shared Google Drive folder — no Google
+                  login required. Nested folders are preserved.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Drop Zone -->
+            <div
+              id="dropZone"
+              class="drop-zone"
+              tabindex="0"
+              role="region"
+              aria-label="Drop files or folders here"
+            >
+              <div class="drop-zone-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <p class="drop-zone-title">Drop files or entire folders here</p>
+              <p class="drop-zone-hint">
+                Supports multiple files, nested subfolders, and large multi-GB
+                files via resumable upload
+              </p>
+
+              <div class="drop-zone-buttons">
+                <button
+                  id="selectFilesBtn"
+                  class="btn btn-primary"
+                  type="button"
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    ></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                  </svg>
+                  <span>Select Files</span>
+                </button>
+
+                <button
+                  id="selectFolderBtn"
+                  class="btn btn-secondary"
+                  type="button"
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"
+                    ></path>
+                  </svg>
+                  <span>Select Folder</span>
+                </button>
+              </div>
+
+              <!-- Hidden native inputs -->
+              <input id="fileInput" type="file" multiple hidden />
+              <input
+                id="folderInput"
+                type="file"
+                webkitdirectory
+                directory
+                multiple
+                hidden
+              />
+            </div>
+
+            <!-- Queue Toolbar & Overall Progress -->
+            <div id="queueControls" class="queue-controls hidden">
+              <div class="queue-summary">
+                <div class="queue-stats">
+                  <strong id="queueCountText">0 items</strong>
+                  <span id="queueSizeText" class="muted">0 B</span>
+                  <span
+                    id="queueFoldersBadge"
+                    class="badge badge-info hidden"
+                  ></span>
+                </div>
+
+                <div class="queue-action-buttons">
+                  <button
+                    id="uploadAllBtn"
+                    class="btn btn-primary btn-sm"
+                    type="button"
+                  >
+                    <svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                      <path
+                        d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                      ></path>
+                    </svg>
+                    <span>Upload to Drive</span>
+                  </button>
+
+                  <button
+                    id="cancelUploadBtn"
+                    class="btn btn-danger btn-sm hidden"
+                    type="button"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    id="retryFailedBtn"
+                    class="btn btn-secondary btn-sm hidden"
+                    type="button"
+                  >
+                    Retry Failed
+                  </button>
+
+                  <button
+                    id="clearQueueBtn"
+                    class="btn btn-ghost btn-sm"
+                    type="button"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <div id="overallProgressWrap" class="overall-progress hidden">
+                <div class="overall-progress-meta">
+                  <span id="overallStatusText">Uploading…</span>
+                  <span id="overallPercentText" class="mono">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div
+                    id="overallProgressBar"
+                    class="progress-fill"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Queue Item List -->
+            <div id="queueList" class="queue-list">
+              <div class="empty-state">
+                <p>No files queued yet.</p>
+                <span
+                  >Choose files or a folder above, or drag them anywhere into
+                  the upload zone.</span
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Column: Drive Folder Explorer -->
+          <section
+            class="card explorer-panel"
+            aria-label="Google Drive Folder Contents"
+          >
+            <div class="card-header explorer-header">
+              <div>
+                <h2 class="card-title">Drive Folder Contents</h2>
+                <p id="explorerCountText" class="card-subtitle">
+                  Configure Web App URL to view files
+                </p>
+              </div>
+              <button
+                id="refreshDriveBtn"
+                class="btn btn-ghost btn-icon"
+                type="button"
+                title="Refresh folder contents"
+                disabled
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path
+                    d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="explorer-search-wrap">
+              <svg
+                class="search-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="explorerSearchInput"
+                type="search"
+                class="input search-input"
+                placeholder="Filter files & folders…"
+                disabled
+              />
+            </div>
+
+            <div id="driveFileList" class="drive-file-list">
+              <div class="empty-state">
+                <p>Drive bridge not configured</p>
+                <span
+                  >Click <strong>Settings</strong> and paste your deployed
+                  Google Apps Script Web App URL.</span
+                >
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Settings & Setup Wizard Modal -->
+    <div
+      id="settingsModal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settingsModalTitle"
+    >
+      <div class="modal-card modal-card-lg">
+        <div class="modal-header">
+          <div>
+            <h2 id="settingsModalTitle">Google Drive Setup &amp; Connection</h2>
+            <p class="muted">
+              Generate your custom script for any Google Drive folder, or
+              connect your Web App URL.
+            </p>
+          </div>
+          <button
+            id="closeSettingsBtn"
+            class="btn btn-ghost btn-icon"
+            type="button"
+            aria-label="Close settings"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="modal-tabs" role="tablist">
+          <button
+            id="tabBtnGenerator"
+            class="tab-btn active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+              ></polygon>
+            </svg>
+            <span>1. Script &amp; Guide Generator</span>
+          </button>
+          <button
+            id="tabBtnConnection"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+              ></path>
+              <path
+                d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+              ></path>
+            </svg>
+            <span>2. Connect Web App URL</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: Generator -->
+        <div id="tabContentGenerator" class="modal-tab-panel">
+          <div class="generator-input-panel">
+            <div class="form-group">
+              <label for="genFolderUrlInput"
+                >Google Drive Folder URL or Folder ID</label
+              >
+              <div class="input-with-button">
+                <input
+                  id="genFolderUrlInput"
+                  type="text"
+                  class="input mono"
+                  placeholder="Enter your google drive folder url link"
+                  autocomplete="off"
+                />
+                <button
+                  id="genGenerateBtn"
+                  class="btn btn-primary"
+                  type="button"
+                >
+                  Generate
+                </button>
+              </div>
+              <span class="field-hint"
+                >Paste the full URL from your browser address bar when viewing
+                your destination Google Drive folder.</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="genUploadKeyInput">Optional Upload Passcode</label>
+              <input
+                id="genUploadKeyInput"
+                type="text"
+                class="input mono"
+                placeholder="Leave empty for open public uploads"
+                autocomplete="off"
+              />
+              <span class="field-hint"
+                >Only required if you want to password-protect uploads to this
+                folder.</span
+              >
+            </div>
+          </div>
+
+          <!-- Generated Output Section -->
+          <div id="genOutputSection" class="generator-output-section hidden">
+            <div class="folder-id-detected-bar">
+              <span class="badge badge-done">✓ Ready</span>
+              <span>Target Folder ID:</span>
+              <code id="genDetectedFolderId" class="mono folder-id-chip"></code>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="generator-actions-grid">
+              <a
+                id="genOpenScriptLink"
+                class="btn btn-primary btn-sm"
+                href="https://script.google.com/create"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span>Open script.google.com/create</span>
+              </a>
+
+              <button
+                id="genCopyScriptBtn"
+                class="btn btn-secondary btn-sm"
+                type="button"
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  ></path>
+                </svg>
+                <span>Copy Script Code</span>
+              </button>
+
+              <button
+                id="genDownloadScriptBtn"
+                class="btn btn-secondary btn-sm"
+                type="button"
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download .gs File</span>
+              </button>
+
+              <button
+                id="genCopyReadmeBtn"
+                class="btn btn-secondary btn-sm"
+                type="button"
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  ></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Copy Guide (README.md)</span>
+              </button>
+
+              <button
+                id="genDownloadReadmeBtn"
+                class="btn btn-secondary btn-sm"
+                type="button"
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download README.md</span>
+              </button>
+            </div>
+
+            <!-- Visual Steps Card -->
+            <div class="steps-card">
+              <h3 class="steps-card-title">Follow These 4 Quick Steps:</h3>
+              <ol class="setup-steps-list">
+                <li>
+                  <strong>Open Apps Script:</strong> Click
+                  <a
+                    href="https://script.google.com/create"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >script.google.com/create</a
+                  >
+                  (opens a fresh project signed into your shared account).
+                </li>
+                <li>
+                  <strong>Paste Code &amp; Save:</strong> Delete the default
+                  code, paste the generated script, and press
+                  <code>Ctrl+S</code>.
+                </li>
+                <li>
+                  <strong>Run Authorization:</strong> Select
+                  <code>setupAndAuthorize</code> from the function dropdown at
+                  the top, click <strong>Run</strong>, and click
+                  <strong>Allow</strong> on the one-time permission popup.
+                </li>
+                <li>
+                  <strong>Deploy as Web App:</strong> Click
+                  <strong>Deploy → New deployment</strong> → gear icon ⚙️ →
+                  <strong>Web app</strong>:
+                  <ul>
+                    <li>Execute as: <strong>Me</strong></li>
+                    <li>Who has access: <strong>Anyone</strong></li>
+                  </ul>
+                  Click <strong>Deploy</strong> and copy the
+                  <code>.../exec</code> URL.
+                </li>
+              </ol>
+
+              <div class="next-step-prompt">
+                <span>Finished deploying?</span>
+                <button
+                  id="genGoToConnectBtn"
+                  class="btn btn-primary btn-sm"
+                  type="button"
+                >
+                  Switch to Step 2: Paste Web App URL →
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Previews -->
+            <details class="code-preview-details">
+              <summary>
+                Preview Generated Script Code (google-apps-script.gs)
+              </summary>
+              <pre
+                class="code-preview-box"
+              ><code id="genScriptCodePreview"></code></pre>
+            </details>
+
+            <details class="code-preview-details">
+              <summary>Preview Generated Setup Guide (README.md)</summary>
+              <pre
+                class="code-preview-box"
+              ><code id="genReadmePreview"></code></pre>
+            </details>
+          </div>
+        </div>
+
+        <!-- TAB 2: Connection Form -->
+        <div id="tabContentConnection" class="modal-tab-panel hidden">
+          <form id="settingsForm" class="modal-body">
+            <div class="form-group">
+              <label for="scriptUrlInput">Google Apps Script Web App URL</label>
+              <input
+                id="scriptUrlInput"
+                type="url"
+                class="input mono"
+                placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                autocomplete="off"
+                required
+              />
+              <span class="field-hint"
+                >Paste the deployed Web App URL (must end in
+                <code>/exec</code>).</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="uploadKeyInput"
+                >Upload Passcode <span class="muted">(optional)</span></label
+              >
+              <input
+                id="uploadKeyInput"
+                type="password"
+                class="input mono"
+                placeholder="Leave empty unless you configured a passcode in Step 1"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="concurrencyInput">Simultaneous Uploads</label>
+              <select id="concurrencyInput" class="input">
+                <option value="1">
+                  1 file at a time (safest for slow connections)
+                </option>
+                <option value="2" selected>
+                  2 files at a time (recommended)
+                </option>
+                <option value="3">3 files at a time (fastest)</option>
+              </select>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                id="cancelSettingsBtn"
+                class="btn btn-ghost"
+                type="button"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Save &amp; Connect
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Folder Modal -->
+    <div
+      id="newFolderModal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="newFolderModalTitle"
+    >
+      <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+          <div>
+            <h2 id="newFolderModalTitle">Create New Folder</h2>
+            <p id="newFolderParentHint" class="muted">
+              Inside current Drive folder
+            </p>
+          </div>
+          <button
+            id="closeNewFolderBtn"
+            class="btn btn-ghost btn-icon"
+            type="button"
+            aria-label="Close"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form id="newFolderForm" class="modal-body">
+          <div class="form-group">
+            <label for="newFolderNameInput">Folder Name</label>
+            <input
+              id="newFolderNameInput"
+              type="text"
+              class="input"
+              placeholder="e.g. Project Assets"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div class="modal-footer">
+            <button id="cancelNewFolderBtn" class="btn btn-ghost" type="button">
+              Cancel
+            </button>
+            <button
+              id="submitNewFolderBtn"
+              type="submit"
+              class="btn btn-primary"
+            >
+              Create Folder
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="driveApi.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
