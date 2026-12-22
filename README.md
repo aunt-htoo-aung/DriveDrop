@@ -38,7 +38,7 @@ A tiny **Google Apps Script Web App** (`google-apps-script.gs`) runs under your 
 7. Copy the **Web app URL** (it looks like `https://script.google.com/macros/s/AKfycb.../exec`).
 
 ### Step 2: Connect the Web App
-Open the web app, click **Settings** (or the prompt banner), and paste the Web App URL there.
+Open the web app, click **Configuration** (or the **Setup Required** banner), and either paste the Web App URL or share a 1-click `?config=...` link.
 
 ### Step 3: Upload!
 Open `index.html` in your browser (or deploy to Vercel / GitHub Pages / Netlify). It automatically connects to your Drive folder — drag and drop any files or folders (including multi-GB files) to upload with no sign-in!
@@ -48,4 +48,4 @@ Open `index.html` in your browser (or deploy to Vercel / GitHub Pages / Netlify)
 ## Notes & Limits
 - **Large files (multi-GB supported!)**: Files `<= 15 MB` upload in a single request; files `> 15 MB` (e.g. 1 GB, 5 GB+) use **Google Drive Resumable Uploads** (streams directly from browser to Google Drive at full speed, with automatic 4 MB chunked fallback if direct browser PUT is blocked). Only limited by your Google Drive account's available storage quota.
 - **Updating the script later**: If you edit `google-apps-script.gs` in Apps Script later, click **Deploy → Manage deployments → Edit (pencil icon) → Version: New version → Deploy** so your changes go live.
-- **Optional passcode**: If you want to restrict who can upload, set `UPLOAD_KEY = "your-secret"` in `google-apps-script.gs` and enter the same passcode in **Settings**.
+- **Optional passcode**: If you want to restrict who can upload, set `UPLOAD_KEY = "your-secret"` in `google-apps-script.gs` and enter the same passcode in **Configuration**.

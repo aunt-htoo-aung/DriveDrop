@@ -78,34 +78,11 @@
             </button>
 
             <button
-              id="openWizardBtn"
+              id="openConfigBtn"
               class="btn btn-primary btn-sm topbar-btn"
               type="button"
-              title="Generate Google Apps Script &amp; Setup Guide"
-              aria-label="Script Generator"
-            >
-              <svg
-                class="icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <polygon
-                  points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
-                ></polygon>
-              </svg>
-              <span class="btn-label">Script Generator</span>
-            </button>
-
-            <button
-              id="openSettingsBtn"
-              class="btn btn-ghost topbar-btn"
-              type="button"
-              title="Configure Apps Script Bridge URL"
-              aria-label="Settings"
+              title="Open DriveDrop Configuration"
+              aria-label="Configuration"
             >
               <svg
                 class="icon"
@@ -121,7 +98,7 @@
                   d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
                 ></path>
               </svg>
-              <span class="btn-label">Settings</span>
+              <span class="btn-label">Configuration</span>
             </button>
           </div>
         </div>
@@ -155,7 +132,7 @@
           </div>
           <div class="banner-actions">
             <button
-              id="bannerOpenWizardBtn"
+              id="bannerOpenConfigBtn"
               class="btn btn-primary btn-sm"
               type="button"
             >
@@ -168,14 +145,15 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <polygon
-                  points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
-                ></polygon>
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                ></path>
               </svg>
-              <span>Generate Script &amp; Guide</span>
+              <span>Open Configuration</span>
             </button>
             <button
-              id="bannerOpenSettingsBtn"
+              id="bannerOpenUrlBtn"
               class="btn btn-secondary btn-sm"
               type="button"
             >
@@ -502,8 +480,8 @@
               <div class="empty-state">
                 <p>Drive bridge not configured</p>
                 <span
-                  >Click <strong>Settings</strong> and paste your deployed
-                  Google Apps Script Web App URL.</span
+                  >Click <strong>Configuration</strong> to generate a script,
+                  paste a Web App URL, or import a share link.</span
                 >
               </div>
             </div>
@@ -512,28 +490,28 @@
       </main>
     </div>
 
-    <!-- Settings & Setup Wizard Modal -->
+    <!-- Configuration Modal -->
     <div
-      id="settingsModal"
+      id="configModal"
       class="modal-backdrop hidden"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="settingsModalTitle"
+      aria-labelledby="configModalTitle"
     >
       <div class="modal-card modal-card-lg">
         <div class="modal-header">
           <div>
-            <h2 id="settingsModalTitle">Google Drive Setup &amp; Connection</h2>
+            <h2 id="configModalTitle">DriveDrop Configuration</h2>
             <p class="muted">
-              Generate your custom script for any Google Drive folder, or
-              connect your Web App URL.
+              Choose how to connect: generate an Apps Script, paste a Web App
+              URL, or use a 1-click share link.
             </p>
           </div>
           <button
-            id="closeSettingsBtn"
+            id="closeConfigBtn"
             class="btn btn-ghost btn-icon"
             type="button"
-            aria-label="Close settings"
+            aria-label="Close configuration"
           >
             <svg
               class="icon"
@@ -572,7 +550,7 @@
                 points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
               ></polygon>
             </svg>
-            <span>1. Script &amp; Guide Generator</span>
+            <span>1. Script &amp; Guide</span>
           </button>
           <button
             id="tabBtnConnection"
@@ -597,7 +575,31 @@
                 d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
               ></path>
             </svg>
-            <span>2. Connect Web App URL</span>
+            <span>2. Web App URL</span>
+          </button>
+          <button
+            id="tabBtnShare"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+          >
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>3. Share Link</span>
           </button>
         </div>
 
@@ -723,51 +725,6 @@
                 </svg>
                 <span>Download .gs File</span>
               </button>
-
-              <button
-                id="genCopyReadmeBtn"
-                class="btn btn-secondary btn-sm"
-                type="button"
-              >
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                  ></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-                <span>Copy Guide (README.md)</span>
-              </button>
-
-              <button
-                id="genDownloadReadmeBtn"
-                class="btn btn-secondary btn-sm"
-                type="button"
-              >
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                <span>Download README.md</span>
-              </button>
             </div>
 
             <!-- Visual Steps Card -->
@@ -790,12 +747,6 @@
                   <code>Ctrl+S</code>.
                 </li>
                 <li>
-                  <strong>Run Authorization:</strong> Select
-                  <code>setupAndAuthorize</code> from the function dropdown at
-                  the top, click <strong>Run</strong>, and click
-                  <strong>Allow</strong> on the one-time permission popup.
-                </li>
-                <li>
                   <strong>Deploy as Web App:</strong> Click
                   <strong>Deploy → New deployment</strong> → gear icon ⚙️ →
                   <strong>Web app</strong>:
@@ -803,8 +754,15 @@
                     <li>Execute as: <strong>Me</strong></li>
                     <li>Who has access: <strong>Anyone</strong></li>
                   </ul>
-                  Click <strong>Deploy</strong> and copy the
-                  <code>.../exec</code> URL.
+                  Click <strong>Deploy</strong>.
+                </li>
+                <li>
+                  <strong>Authorize &amp; Copy Web App URL:</strong> Click
+                  <strong>Authorize access</strong> (choose your account →
+                  <strong>Advanced</strong> →
+                  <strong>Go to project (unsafe)</strong> →
+                  <strong>Allow</strong>), then copy the
+                  <strong>Web app URL</strong> (<code>.../exec</code> URL).
                 </li>
               </ol>
 
@@ -831,17 +789,15 @@
             </details>
 
             <details class="code-preview-details">
-              <summary>Preview Generated Setup Guide (README.md)</summary>
-              <pre
-                class="code-preview-box"
-              ><code id="genReadmePreview"></code></pre>
+              <summary>Preview Generated Setup Guide</summary>
+              <div id="genReadmePreview" class="markdown-preview-box"></div>
             </details>
           </div>
         </div>
 
         <!-- TAB 2: Connection Form -->
         <div id="tabContentConnection" class="modal-tab-panel hidden">
-          <form id="settingsForm" class="modal-body">
+          <form id="configForm" class="modal-body">
             <div class="form-group">
               <label for="scriptUrlInput">Google Apps Script Web App URL</label>
               <input
@@ -885,11 +841,7 @@
             </div>
 
             <div class="modal-footer">
-              <button
-                id="cancelSettingsBtn"
-                class="btn btn-ghost"
-                type="button"
-              >
+              <button id="cancelConfigBtn" class="btn btn-ghost" type="button">
                 Cancel
               </button>
               <button type="submit" class="btn btn-primary">
@@ -897,6 +849,80 @@
               </button>
             </div>
           </form>
+        </div>
+
+        <!-- TAB 3: Shareable Configuration Link -->
+        <div id="tabContentShare" class="modal-tab-panel hidden">
+          <div class="generator-input-panel">
+            <div class="form-group">
+              <label for="importShareLinkInput"
+                >Connect with a Shareable Link</label
+              >
+              <div class="input-with-button">
+                <input
+                  id="importShareLinkInput"
+                  type="text"
+                  class="input mono"
+                  placeholder="Paste a DriveDrop ?config=... link or token"
+                  autocomplete="off"
+                />
+                <button
+                  id="importShareLinkBtn"
+                  class="btn btn-primary"
+                  type="button"
+                >
+                  Connect
+                </button>
+              </div>
+              <span class="field-hint"
+                >Opening a <code>?config=...</code> link in your browser also
+                connects automatically in 1 click.</span
+              >
+            </div>
+          </div>
+
+          <div class="steps-card">
+            <h3 class="steps-card-title">
+              Share Your Configuration (1-Click Link)
+            </h3>
+
+            <div id="shareLinkReadyWrap" class="hidden">
+              <div class="form-group">
+                <label for="exportShareLinkInput"
+                  >Shareable Configuration URL</label
+                >
+                <div class="input-with-button">
+                  <input
+                    id="exportShareLinkInput"
+                    type="text"
+                    class="input mono"
+                    readonly
+                  />
+                  <button
+                    id="copyShareLinkBtn"
+                    class="btn btn-primary"
+                    type="button"
+                  >
+                    Copy Link
+                  </button>
+                </div>
+                <span class="field-hint"
+                  >Anyone who opens this link will be configured and connected
+                  automatically.</span
+                >
+              </div>
+
+              <label class="checkbox-row">
+                <input id="shareIncludeKeyCheckbox" type="checkbox" />
+                <span>Include upload passcode in the shareable link</span>
+              </label>
+            </div>
+
+            <p id="shareLinkEmptyHint" class="muted">
+              Connect a Web App URL in <strong>2. Web App URL</strong> first to
+              generate a 1-click shareable configuration link.
+            </p>
+          </div>
         </div>
       </div>
     </div>

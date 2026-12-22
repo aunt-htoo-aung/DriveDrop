@@ -27,13 +27,12 @@
     statusPill: document.getElementById("statusPill"),
     statusText: document.getElementById("statusText"),
     reconnectBtn: document.getElementById("reconnectBtn"),
-    openWizardBtn: document.getElementById("openWizardBtn"),
-    openSettingsBtn: document.getElementById("openSettingsBtn"),
+    openConfigBtn: document.getElementById("openConfigBtn"),
 
     setupBanner: document.getElementById("setupBanner"),
     setupBannerText: document.getElementById("setupBannerText"),
-    bannerOpenWizardBtn: document.getElementById("bannerOpenWizardBtn"),
-    bannerOpenSettingsBtn: document.getElementById("bannerOpenSettingsBtn"),
+    bannerOpenConfigBtn: document.getElementById("bannerOpenConfigBtn"),
+    bannerOpenUrlBtn: document.getElementById("bannerOpenUrlBtn"),
 
     breadcrumbs: document.getElementById("breadcrumbs"),
     targetFolderIdDisplay: document.getElementById("targetFolderIdDisplay"),
@@ -66,10 +65,10 @@
     explorerSearchInput: document.getElementById("explorerSearchInput"),
     driveFileList: document.getElementById("driveFileList"),
 
-    settingsModal: document.getElementById("settingsModal"),
-    closeSettingsBtn: document.getElementById("closeSettingsBtn"),
-    cancelSettingsBtn: document.getElementById("cancelSettingsBtn"),
-    settingsForm: document.getElementById("settingsForm"),
+    configModal: document.getElementById("configModal"),
+    closeConfigBtn: document.getElementById("closeConfigBtn"),
+    cancelConfigBtn: document.getElementById("cancelConfigBtn"),
+    configForm: document.getElementById("configForm"),
     scriptUrlInput: document.getElementById("scriptUrlInput"),
     uploadKeyInput: document.getElementById("uploadKeyInput"),
     concurrencyInput: document.getElementById("concurrencyInput"),
@@ -77,8 +76,19 @@
     // Tab navigation
     tabBtnGenerator: document.getElementById("tabBtnGenerator"),
     tabBtnConnection: document.getElementById("tabBtnConnection"),
+    tabBtnShare: document.getElementById("tabBtnShare"),
     tabContentGenerator: document.getElementById("tabContentGenerator"),
     tabContentConnection: document.getElementById("tabContentConnection"),
+    tabContentShare: document.getElementById("tabContentShare"),
+
+    // Share link elements
+    importShareLinkInput: document.getElementById("importShareLinkInput"),
+    importShareLinkBtn: document.getElementById("importShareLinkBtn"),
+    exportShareLinkInput: document.getElementById("exportShareLinkInput"),
+    copyShareLinkBtn: document.getElementById("copyShareLinkBtn"),
+    shareIncludeKeyCheckbox: document.getElementById("shareIncludeKeyCheckbox"),
+    shareLinkReadyWrap: document.getElementById("shareLinkReadyWrap"),
+    shareLinkEmptyHint: document.getElementById("shareLinkEmptyHint"),
 
     // Generator elements
     genFolderUrlInput: document.getElementById("genFolderUrlInput"),
@@ -89,8 +99,6 @@
     genOpenScriptLink: document.getElementById("genOpenScriptLink"),
     genCopyScriptBtn: document.getElementById("genCopyScriptBtn"),
     genDownloadScriptBtn: document.getElementById("genDownloadScriptBtn"),
-    genCopyReadmeBtn: document.getElementById("genCopyReadmeBtn"),
-    genDownloadReadmeBtn: document.getElementById("genDownloadReadmeBtn"),
     genGoToConnectBtn: document.getElementById("genGoToConnectBtn"),
     genScriptCodePreview: document.getElementById("genScriptCodePreview"),
     genReadmePreview: document.getElementById("genReadmePreview"),
@@ -507,8 +515,8 @@
     }
 
     if (!isConfigured()) {
-      openSettingsModal();
-      showToast("Paste your Google Apps Script Web App URL in Settings first.", "info");
+      openConfigModal("generator");
+      showToast("Connect your Google Drive folder in Configuration first.", "info");
       return;
     }
 
@@ -663,14 +671,15 @@
       el.reconnectBtn.classList.remove("hidden");
       el.setupBanner.classList.remove("hidden");
       el.setupBannerText.textContent =
-        state.connectionError || "Could not reach the Apps Script Web App URL. Check Settings.";
+        state.connectionError ||
+        "Could not reach the Apps Script Web App URL. Check Configuration.";
     } else {
       el.statusPill.classList.add("status-idle");
       el.statusText.textContent = "Not configured";
       el.reconnectBtn.classList.add("hidden");
       el.setupBanner.classList.remove("hidden");
       el.setupBannerText.innerHTML =
-        "Deploy <code>google-apps-script.gs</code> on your shared Google account and paste the Web App URL in Settings.";
+        "Deploy <code>google-apps-script.gs</code>, paste your Web App URL, or open a 1-click share link in Configuration.";
     }
   }
 
@@ -929,7 +938,7 @@
           <span>${
             state.connectionStatus === "error"
               ? escapeHtml(state.connectionError)
-              : "Click <strong>Settings</strong> and paste your deployed Google Apps Script Web App URL."
+              : "Click <strong>Configuration</strong> to generate a script, paste a Web App URL, or import a share link."
           }</span>
         </div>
       `;
@@ -1359,61 +1368,68 @@ function doPost(e) {
 }`;
   }
 
-  function buildSetupGuideMarkdown(folderId, uploadKey = "") {
-    return `# DriveDrop Setup Guide for Google Drive
+  function buildSetupGuideHtml(folderId, uploadKey = "") {
+    const safeFolderId = escapeHtml(folderId);
+    const safeFolderUrl = `https://drive.google.com/drive/folders/${encodeURIComponent(folderId)}`;
+    const safeKeyHtml = uploadKey
+      ? `Active (<code>${escapeHtml(uploadKey)}</code>)`
+      : "None (Public uploads)";
 
-This setup connects your Google Drive folder directly to DriveDrop so anyone can upload files and nested folders **without signing in to Google/Gmail**.
-
-- **Destination Folder ID:** \`${folderId}\`
-- **Destination Folder URL:** https://drive.google.com/drive/folders/${folderId}
-- **Passcode Protection:** ${uploadKey ? `Active (\`${uploadKey}\`)` : "None (Public uploads)"}
-
----
-
-## 4-Step Quick Deployment (Takes 1 Minute)
-
-### Step 1: Open Google Apps Script
-Open a fresh project in your browser:
-👉 [https://script.google.com/create](https://script.google.com/create)
-*(Make sure you are signed into the Google account that owns or can edit this Drive folder).*
-
-### Step 2: Paste the Generated Code
-1. Select all default code in the editor and delete it.
-2. Paste the contents of \`google-apps-script.gs\` (or click **Copy Script Code** from DriveDrop).
-3. Press **Ctrl+S** (or click the disk icon) to save.
-
-### Step 3: Run One-Time Authorization
-1. In the top toolbar dropdown (next to "Debug"), select **\`setupAndAuthorize\`**:
-   \`[ Run ]  [ Debug ]  [ setupAndAuthorize ▼ ]\`
-2. Click **Run**.
-3. When the **"Authorization required"** prompt appears:
-   - Click **Review permissions**
-   - Choose your Google account
-   - Click **Advanced** (small text at bottom left)
-   - Click **Go to Untitled project (unsafe)**
-   - Click **Allow**
-4. Check the bottom **Execution log** — it will say:
-   \`✅ Success! Target folder: ...\`
-
-### Step 4: Deploy as a Web App
-1. Click the blue **Deploy** button (top right) → **New deployment**.
-2. Click the gear icon ⚙️ next to *Select type* → choose **Web app**.
-3. Fill in the deployment details:
-   - **Description:** \`DriveDrop Bridge\`
-   - **Execute as:** \`Me (your email)\`
-   - **Who has access:** \`Anyone\` *(very bottom option)*
-4. Click **Deploy**.
-5. Copy the generated **Web app URL** (looks like \`https://script.google.com/macros/s/AKfycb.../exec\`).
-
----
-
-## Step 5: Connect in DriveDrop
-1. Return to your DriveDrop website.
-2. Go to **Settings** → **2. Connect Web App URL**.
-3. Paste your Web App URL and click **Save & Connect**.
-
-You are all set! Visitors can now drag & drop files and nested folders (including multi-GB files) directly into your Google Drive folder with no Google sign-in.
-`;
+    return `
+      <h1>DriveDrop Setup Guide for Google Drive</h1>
+      <p>
+        This setup connects your Google Drive folder directly to DriveDrop so anyone can upload
+        files and nested folders <strong>without signing in to Google/Gmail</strong>.
+      </p>
+      <ul>
+        <li><strong>Destination Folder ID:</strong> <code>${safeFolderId}</code></li>
+        <li><strong>Destination Folder URL:</strong> <a href="${safeFolderUrl}" target="_blank" rel="noopener noreferrer">${safeFolderUrl}</a></li>
+        <li><strong>Passcode Protection:</strong> ${safeKeyHtml}</li>
+      </ul>
+      <hr />
+      <h2>4-Step Quick Deployment (Takes 1 Minute)</h2>
+      <h3>Step 1: Open Google Apps Script</h3>
+      <p>
+        Open a fresh project in your browser:
+        <a href="https://script.google.com/create" target="_blank" rel="noopener noreferrer">https://script.google.com/create</a>
+        <em>(Make sure you are signed into the Google account that owns or can edit this Drive folder.)</em>
+      </p>
+      <h3>Step 2: Paste the Generated Code</h3>
+      <ol>
+        <li>Select all default code in the editor and delete it.</li>
+        <li>Paste the contents of <code>google-apps-script.gs</code> (or click <strong>Copy Script Code</strong> from DriveDrop).</li>
+        <li>Press <strong>Ctrl+S</strong> (or click the disk icon) to save.</li>
+      </ol>
+      <h3>Step 3: Deploy as a Web App</h3>
+      <ol>
+        <li>Click <strong>Deploy → New deployment</strong>.</li>
+        <li>Click the gear icon ⚙️ next to <em>Select type</em> → choose <strong>Web app</strong>.</li>
+        <li>Fill in the deployment details:
+          <ul>
+            <li><strong>Execute as:</strong> <code>Me</code></li>
+            <li><strong>Who has access:</strong> <code>Anyone</code></li>
+          </ul>
+        </li>
+        <li>Click <strong>Deploy</strong>.</li>
+      </ol>
+      <h3>Step 4: Authorize &amp; Copy Web App URL</h3>
+      <ol>
+        <li>Click <strong>Authorize access</strong> when prompted.</li>
+        <li>Choose your Google account → click <strong>Advanced</strong> → <strong>Go to project (unsafe)</strong> → <strong>Allow</strong>.</li>
+        <li>Copy the generated <strong>Web app URL</strong> (<code>.../exec</code> URL).</li>
+      </ol>
+      <hr />
+      <h2>Step 5: Connect in DriveDrop</h2>
+      <ol>
+        <li>Return to your DriveDrop website.</li>
+        <li>Go to <strong>Configuration</strong> → <strong>2. Web App URL</strong>.</li>
+        <li>Paste your Web App URL and click <strong>Save &amp; Connect</strong>.</li>
+      </ol>
+      <p>
+        You are all set! Visitors can now drag &amp; drop files and nested folders (including multi-GB files)
+        directly into your Google Drive folder with no Google sign-in.
+      </p>
+    `;
   }
 
   function handleGenerateClick() {
@@ -1433,58 +1449,211 @@ You are all set! Visitors can now drag & drop files and nested folders (includin
 
     const uploadKey = (el.genUploadKeyInput.value || "").trim();
     const scriptCode = buildAppsScriptSource(folderId, uploadKey);
-    const readmeText = buildSetupGuideMarkdown(folderId, uploadKey);
+    const readmeHtml = buildSetupGuideHtml(folderId, uploadKey);
 
     generatedData = {
       folderId,
       uploadKey,
       scriptCode,
-      readmeText,
     };
 
     el.genDetectedFolderId.textContent = folderId;
     el.genScriptCodePreview.textContent = scriptCode;
-    el.genReadmePreview.textContent = readmeText;
+    el.genReadmePreview.innerHTML = readmeHtml;
     el.genOutputSection.classList.remove("hidden");
 
     showToast(`Generated script and guide for folder: ${folderId}`, "success", 3500);
   }
 
-  function switchSettingsTab(tabName) {
-    if (tabName === "generator") {
-      el.tabBtnGenerator.classList.add("active");
-      el.tabBtnGenerator.setAttribute("aria-selected", "true");
-      el.tabBtnConnection.classList.remove("active");
-      el.tabBtnConnection.setAttribute("aria-selected", "false");
-      el.tabContentGenerator.classList.remove("hidden");
-      el.tabContentConnection.classList.add("hidden");
-      el.genFolderUrlInput.focus();
+  // ==================== Shareable Config Links ====================
+  function encodeConfigToken(config) {
+    const payload = {
+      scriptUrl: window.DriveBridgeClient.sanitizeUrl(config.scriptUrl || ""),
+      maxConcurrent: Math.min(3, Math.max(1, Number(config.maxConcurrent) || 2)),
+    };
+    const key = String(config.uploadKey || "").trim();
+    if (key) payload.uploadKey = key;
+
+    const json = JSON.stringify(payload);
+    const bytes = new TextEncoder().encode(json);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeConfigToken(rawInput) {
+    const trimmed = String(rawInput || "").trim();
+    if (!trimmed) {
+      return { valid: false, message: "Please paste a shareable configuration link or token." };
+    }
+
+    let token = trimmed;
+    try {
+      if (/^https?:\/\//i.test(trimmed) || trimmed.includes("config=")) {
+        const url = new URL(trimmed, window.location.href);
+        const queryToken = url.searchParams.get("config");
+        const hashParams = new URLSearchParams(url.hash.replace(/^#/, ""));
+        const hashToken = hashParams.get("config");
+        token = queryToken || hashToken || "";
+      }
+    } catch {
+      const match = trimmed.match(/[?&#]config=([^&#]+)/i);
+      if (match) token = decodeURIComponent(match[1]);
+    }
+
+    if (!token) {
+      return { valid: false, message: "No configuration token found in that link." };
+    }
+
+    try {
+      let base64 = token.replace(/-/g, "+").replace(/_/g, "/");
+      while (base64.length % 4 !== 0) base64 += "=";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const json = new TextDecoder().decode(bytes);
+      const parsed = JSON.parse(json);
+
+      const urlCheck = window.DriveBridgeClient.validateScriptUrl(parsed?.scriptUrl || "");
+      if (!urlCheck.valid) {
+        return { valid: false, message: urlCheck.message };
+      }
+
+      return {
+        valid: true,
+        config: {
+          scriptUrl: urlCheck.value,
+          uploadKey: String(parsed?.uploadKey || "").trim(),
+          maxConcurrent: Math.min(3, Math.max(1, Number(parsed?.maxConcurrent) || 2)),
+        },
+      };
+    } catch {
+      return { valid: false, message: "Invalid or corrupted configuration link." };
+    }
+  }
+
+  function buildShareableConfigUrl(includePasscode = false) {
+    const token = encodeConfigToken({
+      scriptUrl: state.settings.scriptUrl,
+      uploadKey: includePasscode ? state.settings.uploadKey : "",
+      maxConcurrent: state.settings.maxConcurrent,
+    });
+    const baseUrl = new URL(window.location.href);
+    baseUrl.search = "";
+    baseUrl.hash = "";
+    baseUrl.searchParams.set("config", token);
+    return baseUrl.toString();
+  }
+
+  function renderShareTabState() {
+    if (!isConfigured()) {
+      el.shareLinkReadyWrap.classList.add("hidden");
+      el.shareLinkEmptyHint.classList.remove("hidden");
+      el.exportShareLinkInput.value = "";
+      return;
+    }
+
+    el.shareLinkReadyWrap.classList.remove("hidden");
+    el.shareLinkEmptyHint.classList.add("hidden");
+    const hasKey = Boolean(state.settings.uploadKey);
+    el.shareIncludeKeyCheckbox.disabled = !hasKey;
+    if (!hasKey) el.shareIncludeKeyCheckbox.checked = false;
+
+    el.exportShareLinkInput.value = buildShareableConfigUrl(
+      hasKey && el.shareIncludeKeyCheckbox.checked
+    );
+  }
+
+  async function handleImportShareLink() {
+    const decoded = decodeConfigToken(el.importShareLinkInput.value);
+    if (!decoded.valid) {
+      showToast(decoded.message, "error", 5000);
+      el.importShareLinkInput.focus();
+      return;
+    }
+
+    saveSettings(decoded.config);
+    el.importShareLinkInput.value = "";
+    closeConfigModal();
+    showToast("Configuration imported! Connecting to Google Drive…", "success");
+    await connectToDrive();
+  }
+
+  function importConfigFromUrlOnLoad() {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const rawToken = searchParams.get("config") || hashParams.get("config");
+    if (!rawToken) return false;
+
+    const decoded = decodeConfigToken(rawToken);
+    if (decoded.valid) {
+      saveSettings(decoded.config);
+      showToast("Configuration loaded from link! Connecting…", "info", 3500);
     } else {
-      el.tabBtnConnection.classList.add("active");
-      el.tabBtnConnection.setAttribute("aria-selected", "true");
-      el.tabBtnGenerator.classList.remove("active");
-      el.tabBtnGenerator.setAttribute("aria-selected", "false");
-      el.tabContentConnection.classList.remove("hidden");
-      el.tabContentGenerator.classList.add("hidden");
-      el.scriptUrlInput.focus();
+      showToast(decoded.message || "Invalid configuration link.", "error", 5000);
+    }
+
+    // Clean the ?config= parameter from the address bar
+    try {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("config");
+      if (hashParams.has("config")) {
+        hashParams.delete("config");
+        const nextHash = hashParams.toString();
+        cleanUrl.hash = nextHash ? `#${nextHash}` : "";
+      }
+      window.history.replaceState({}, document.title, cleanUrl.toString());
+    } catch {
+      // Ignore history errors on file:// or restricted origins
+    }
+
+    return decoded.valid;
+  }
+
+  function switchConfigTab(tabName) {
+    const tabs = [
+      { key: "generator", btn: el.tabBtnGenerator, panel: el.tabContentGenerator, focusEl: el.genFolderUrlInput },
+      { key: "connection", btn: el.tabBtnConnection, panel: el.tabContentConnection, focusEl: el.scriptUrlInput },
+      { key: "share", btn: el.tabBtnShare, panel: el.tabContentShare, focusEl: el.importShareLinkInput },
+    ];
+
+    tabs.forEach(({ key, btn, panel }) => {
+      const isActive = key === tabName;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+      panel.classList.toggle("hidden", !isActive);
+    });
+
+    if (tabName === "share") {
+      renderShareTabState();
+    }
+
+    const activeTab = tabs.find((t) => t.key === tabName);
+    if (activeTab && activeTab.focusEl) {
+      activeTab.focusEl.focus();
     }
   }
 
   // ==================== Modals ====================
-  function openSettingsModal(preferredTab = "generator") {
+  function openConfigModal(preferredTab = "generator") {
     el.scriptUrlInput.value = state.settings.scriptUrl;
     el.uploadKeyInput.value = state.settings.uploadKey;
     el.concurrencyInput.value = String(state.settings.maxConcurrent);
+    renderShareTabState();
 
-    switchSettingsTab(preferredTab);
-    el.settingsModal.classList.remove("hidden");
+    switchConfigTab(preferredTab);
+    el.configModal.classList.remove("hidden");
   }
 
-  function closeSettingsModal() {
-    el.settingsModal.classList.add("hidden");
+  function closeConfigModal() {
+    el.configModal.classList.add("hidden");
   }
 
-  async function handleSettingsSubmit(event) {
+  async function handleConfigSubmit(event) {
     event.preventDefault();
     const check = window.DriveBridgeClient.validateScriptUrl(el.scriptUrlInput.value);
     if (!check.valid) {
@@ -1502,7 +1671,7 @@ You are all set! Visitors can now drag & drop files and nested folders (includin
       maxConcurrent,
     });
 
-    closeSettingsModal();
+    closeConfigModal();
     await connectToDrive();
   }
 
@@ -1544,20 +1713,33 @@ You are all set! Visitors can now drag & drop files and nested folders (includin
   // ==================== Event Bindings ====================
   function bindEvents() {
     el.reconnectBtn.addEventListener("click", () => connectToDrive());
-    if (el.openWizardBtn) {
-      el.openWizardBtn.addEventListener("click", () => openSettingsModal("generator"));
-    }
-    el.openSettingsBtn.addEventListener("click", () =>
-      openSettingsModal(isConfigured() ? "connection" : "generator")
+    el.openConfigBtn.addEventListener("click", () =>
+      openConfigModal(isConfigured() ? "connection" : "generator")
     );
-    if (el.bannerOpenWizardBtn) {
-      el.bannerOpenWizardBtn.addEventListener("click", () => openSettingsModal("generator"));
-    }
-    el.bannerOpenSettingsBtn.addEventListener("click", () => openSettingsModal("connection"));
+    el.bannerOpenConfigBtn.addEventListener("click", () =>
+      openConfigModal(state.connectionStatus === "error" ? "connection" : "generator")
+    );
+    el.bannerOpenUrlBtn.addEventListener("click", () => openConfigModal("connection"));
 
     // Tab switcher
-    el.tabBtnGenerator.addEventListener("click", () => switchSettingsTab("generator"));
-    el.tabBtnConnection.addEventListener("click", () => switchSettingsTab("connection"));
+    el.tabBtnGenerator.addEventListener("click", () => switchConfigTab("generator"));
+    el.tabBtnConnection.addEventListener("click", () => switchConfigTab("connection"));
+    el.tabBtnShare.addEventListener("click", () => switchConfigTab("share"));
+
+    // Share link actions
+    el.importShareLinkBtn.addEventListener("click", handleImportShareLink);
+    el.importShareLinkInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleImportShareLink();
+      }
+    });
+    el.shareIncludeKeyCheckbox.addEventListener("change", renderShareTabState);
+    el.copyShareLinkBtn.addEventListener("click", () => {
+      if (el.exportShareLinkInput.value) {
+        copyToClipboard(el.exportShareLinkInput.value, "Shareable configuration link copied!");
+      }
+    });
 
     // Generator actions
     el.genGenerateBtn.addEventListener("click", handleGenerateClick);
@@ -1582,28 +1764,14 @@ You are all set! Visitors can now drag & drop files and nested folders (includin
       }
     });
 
-    el.genCopyReadmeBtn.addEventListener("click", () => {
-      if (!generatedData.readmeText) handleGenerateClick();
-      if (generatedData.readmeText) {
-        copyToClipboard(generatedData.readmeText, "Setup guide copied to clipboard!");
-      }
-    });
+    el.genGoToConnectBtn.addEventListener("click", () => switchConfigTab("connection"));
 
-    el.genDownloadReadmeBtn.addEventListener("click", () => {
-      if (!generatedData.readmeText) handleGenerateClick();
-      if (generatedData.readmeText) {
-        downloadTextFile("SETUP_GUIDE.md", generatedData.readmeText, "text/markdown");
-      }
-    });
-
-    el.genGoToConnectBtn.addEventListener("click", () => switchSettingsTab("connection"));
-
-    // Settings modal
-    el.closeSettingsBtn.addEventListener("click", closeSettingsModal);
-    el.cancelSettingsBtn.addEventListener("click", closeSettingsModal);
-    el.settingsForm.addEventListener("submit", handleSettingsSubmit);
-    el.settingsModal.addEventListener("click", (e) => {
-      if (e.target === el.settingsModal) closeSettingsModal();
+    // Configuration modal
+    el.closeConfigBtn.addEventListener("click", closeConfigModal);
+    el.cancelConfigBtn.addEventListener("click", closeConfigModal);
+    el.configForm.addEventListener("submit", handleConfigSubmit);
+    el.configModal.addEventListener("click", (e) => {
+      if (e.target === el.configModal) closeConfigModal();
     });
 
     // New folder modal
@@ -1618,7 +1786,7 @@ You are all set! Visitors can now drag & drop files and nested folders (includin
     // Escape key closes modals
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeSettingsModal();
+        closeConfigModal();
         closeNewFolderModal();
       }
     });
@@ -1740,6 +1908,7 @@ You are all set! Visitors can now drag & drop files and nested folders (includin
   function init() {
     bridge.configure(state.settings);
     bindEvents();
+    importConfigFromUrlOnLoad();
     renderConnectionUi();
     renderTargetBar();
     renderQueue();
